@@ -25,7 +25,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+// Deneysel API'leri kullanmak için gerekli izin
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun VirtualMasterApp() {
     var isStarted by remember { mutableStateOf(false) }
@@ -37,8 +38,9 @@ fun VirtualMasterApp() {
             contentAlignment = Alignment.Center
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                // Placeholder for loading indicator
-                CircularProgressIndicator()
+                // İŞTE O ŞEKİL DEĞİŞTİREN ANİMASYON (Material 3 Expressive)
+                LoadingIndicator() 
+                
                 Spacer(modifier = Modifier.height(16.dp))
                 Text("Yükleniyor...")
             }
@@ -49,12 +51,14 @@ fun VirtualMasterApp() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
+            // Android Kafa Simgesi
             Icon(
                 painter = painterResource(id = R.drawable.ic_android),
                 contentDescription = "Android",
                 modifier = Modifier.size(100.dp)
             )
             Spacer(modifier = Modifier.height(32.dp))
+            // Başlat Düğmesi
             Button(onClick = {
                 isStarted = true
                 isLoading = true
